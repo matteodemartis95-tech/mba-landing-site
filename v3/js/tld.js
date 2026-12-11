@@ -234,7 +234,7 @@ const COURSES = [
     "name": "Ruwaad",
     "fullName": "Change management and institutional transformation programme",
     "color": "#1baf7a",
-    "trained": 371,
+    "trained": 461,
     "target": 840,
     "unit": "people trained",
     "status": "",
@@ -277,7 +277,7 @@ const COURSES = [
         "start": "2026-10-26",
         "end": "2026-10-27",
         "participants": null,
-        "status": "planned",
+        "status": "completed",
         "note": "National Defence College (NDC)"
       },
       {
@@ -285,7 +285,7 @@ const COURSES = [
         "start": "2026-10-28",
         "end": "2026-10-29",
         "participants": null,
-        "status": "planned",
+        "status": "completed",
         "note": "National Defence College (NDC)"
       },
       {
@@ -293,7 +293,7 @@ const COURSES = [
         "start": "2026-11-23",
         "end": "2026-11-24",
         "participants": null,
-        "status": "planned",
+        "status": "completed",
         "note": "National Defence College (NDC)"
       },
       {
@@ -301,7 +301,7 @@ const COURSES = [
         "start": "2026-11-25",
         "end": "2026-11-26",
         "participants": null,
-        "status": "planned",
+        "status": "completed",
         "note": "National Defence College (NDC)"
       },
       {
@@ -309,7 +309,7 @@ const COURSES = [
         "start": "2026-12-07",
         "end": "2026-12-08",
         "participants": null,
-        "status": "planned",
+        "status": "completed",
         "note": "National Defence College (NDC)"
       },
       {
@@ -317,11 +317,11 @@ const COURSES = [
         "start": "2026-12-09",
         "end": "2026-12-10",
         "participants": null,
-        "status": "planned",
+        "status": "completed",
         "note": "National Defence College (NDC)"
       }
     ],
-    "cohortsDone": 14,
+    "cohortsDone": 20,
     "cohortsTotal": 20,
     "kpis": [
       {
