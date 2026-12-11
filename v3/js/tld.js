@@ -589,7 +589,7 @@ const COURSES = [
     "target": 160,
     "targetPeriod": "",
     "unit": "HR personnel assessed or trained",
-    "status": "Scope of work approved · awaiting launch",
+    "status": "Contract signed · awaiting launch",
     "programmeFormat": "~6-month programme",
     "description": "Assess the technical HR capability of 130 HR personnel across 11 domains, from workforce planning to HR analytics, and close the gaps through a pilot training for 30 FTEs.",
     "audience": "130 HR personnel for the assessment; 30 FTEs for the pilot training.",
@@ -631,7 +631,7 @@ const COURSES = [
       {
         "label": "Mobilise and start",
         "status": "current",
-        "note": "Awaiting launch"
+        "note": "Contract signed · awaiting launch"
       }
     ],
     "vendors": {
@@ -677,7 +677,7 @@ const COURSES = [
       }
     ],
     "nextDate": "",
-    "nextLabel": "Scope of work approved · launch date to be confirmed",
+    "nextLabel": "Contract signed · launch date to be confirmed",
     "notes": ""
   },
   {
