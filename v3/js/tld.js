@@ -98,9 +98,9 @@ const COURSES = [
     "trained": 47,
     "target": 60,
     "unit": "participants",
-    "status": "",
+    "status": "All cohorts delivered · graduation pending",
     "nextDate": "",
-    "nextLabel": "",
+    "nextLabel": "Celebration and graduation · date to be confirmed",
     "notes": "Participant numbers reflect attendance registers as of 18 October; office pending confirmation for ten participants.",
     "description": "Capability-building programme strengthening core enterprise skills across MoD teams, from problem solving to stakeholder management and executive communication. Four cohorts in two streams, mid-level and senior, ran from August to October 2026: two in-person weeks per cohort, each followed by a four-week field phase of on-the-job application, closing with a graduation in mid-November.",
     "audience": "Mid-level and senior leaders across MoD teams; 15 participants per cohort, two cohorts per stream. 47 participants from 8 offices (28 mid-level, 19 senior).",
@@ -172,34 +172,34 @@ const COURSES = [
         "end": "2026-10-16",
         "participants": null,
         "status": "completed",
-        "note": ""
+        "note": "Completed"
       },
       {
         "label": "Mid-level cohort 2 · Bootcamp 2",
         "start": "2026-10-19",
         "end": "2026-10-23",
         "participants": null,
-        "status": "running",
-        "note": ""
+        "status": "completed",
+        "note": "Completed"
       },
       {
         "label": "Senior cohort 2 · Bootcamp 2",
         "start": "2026-10-26",
         "end": "2026-10-30",
         "participants": null,
-        "status": "planned",
+        "status": "completed",
         "note": "Last senior week, concludes 30 October"
       },
       {
         "label": "Celebration and graduation",
-        "start": "2026-11-16",
+        "start": "",
         "end": "",
         "participants": null,
         "status": "planned",
-        "note": "Mid-November, exact date to be confirmed"
+        "note": "Date to be confirmed"
       }
     ],
-    "cohortsDone": 2,
+    "cohortsDone": 4,
     "cohortsTotal": 4,
     "kpis": [
       {
@@ -209,6 +209,10 @@ const COURSES = [
       {
         "label": "Offices represented",
         "value": "8"
+      },
+      {
+        "label": "Cohorts delivered",
+        "value": "4 of 4 · both bootcamps"
       },
       {
         "label": "Mid-level cohort 1",
