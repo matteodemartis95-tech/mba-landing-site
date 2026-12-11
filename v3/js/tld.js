@@ -314,14 +314,14 @@ const COURSES = [
       },
       {
         "label": "Cohort 20",
-        "start": "2026-12-09",
-        "end": "2026-12-10",
+        "start": "2026-12-14",
+        "end": "2026-12-15",
         "participants": null,
-        "status": "completed",
+        "status": "planned",
         "note": "National Defence College (NDC)"
       }
     ],
-    "cohortsDone": 20,
+    "cohortsDone": 19,
     "cohortsTotal": 20,
     "kpis": [
       {
