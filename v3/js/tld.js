@@ -683,22 +683,44 @@ const COURSES = [
     "color": "#008300",
     "category": "Baseline competency programmes",
     "trained": 0,
-    "target": 30,
+    "target": 33,
     "targetPeriod": "",
-    "unit": "HR personnel certified",
-    "status": "Scope of work approved · awaiting launch",
+    "unit": "HR personnel enrolled",
+    "status": "Launching 12 Jan 2027 · 33 participants enrolled",
     "programmeFormat": "~18-month programme",
-    "description": "Certify 30 HR personnel through accredited CIPD qualifications matched to role and seniority: Level 3 for operational practice, Level 5 for people management and Level 7 for strategic leadership.",
-    "audience": "Level 3: 17 FTEs · Level 5: 9 FTEs · Level 7: 4 FTEs",
+    "description": "Certify 33 HR personnel through accredited CIPD qualifications matched to role and seniority: Level 3 for operational practice, Level 5 for people management and Level 7 for strategic leadership.",
+    "audience": "33 HR personnel enrolled: Level 3: 14 · Level 5: 11 · Level 7: 8",
     "objectives": [],
     "modules": [],
-    "cohorts": [],
+    "cohorts": [
+      {
+        "label": "Cohort 1",
+        "start": "2027-01-12",
+        "end": "",
+        "participants": 33,
+        "status": "planned",
+        "note": "Level 3: 14 · Level 5: 11 · Level 7: 8 · delivered by PwC"
+      }
+    ],
     "cohortsDone": null,
-    "cohortsTotal": null,
-    "kpis": [],
+    "cohortsTotal": 1,
+    "kpis": [
+      {
+        "label": "Level 7 (strategic leadership)",
+        "value": "8 people"
+      },
+      {
+        "label": "Level 5 (people management)",
+        "value": "11 people"
+      },
+      {
+        "label": "Level 3 (operational practice)",
+        "value": "14 people"
+      }
+    ],
     "budget": [
       {
-        "label": "Certification of 30 FTEs (Levels 3, 5 and 7)",
+        "label": "Certification of 33 FTEs (Levels 3, 5 and 7)",
         "amount": "AED 1.2 Mn",
         "total": true
       }
@@ -720,7 +742,7 @@ const COURSES = [
       {
         "label": "Mobilise and start",
         "status": "current",
-        "note": "Awaiting launch"
+        "note": "Launch 12 Jan 2027"
       }
     ],
     "vendors": {
@@ -761,8 +783,8 @@ const COURSES = [
       }
     ],
     "docs": [],
-    "nextDate": "",
-    "nextLabel": "Scope of work approved · launch date to be confirmed",
+    "nextDate": "2027-01-12",
+    "nextLabel": "Programme start · 33 participants",
     "notes": ""
   },
   {
