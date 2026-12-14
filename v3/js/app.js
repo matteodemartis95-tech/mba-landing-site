@@ -375,7 +375,7 @@
           ${shown.length ? shown.map(i => `
             <a class="agenda-item ${i.type} ${daysFrom(i.date) < 0 ? "past" : ""}" href="${i.href}">
               <div class="agenda-date"><b>${i.date.getDate()}</b><span>${MONTHS[i.date.getMonth()]}</span></div>
-              <div class="agenda-text"><b>${esc(i.title)}</b><span class="small">${esc(i.sub)} · ${relative(i.date)}</span></div>
+              <div class="agenda-text"><b>${esc(i.title)}${i.type === "action" ? ` <span class="atag ${i.tone}">action</span>` : ""}</b><span class="small">${esc(i.sub)} · ${relative(i.date)}</span></div>
             </a>`).join("") : `<div class="muted" style="padding:16px">Nothing scheduled.</div>`}
         </div>
       </div>`;
@@ -390,6 +390,29 @@
   function courseColor(k) { const i = courses.indexOf(k); return k.color || PALETTE[(i < 0 ? 0 : i) % PALETTE.length]; }
   function courseStyle(k) { return `--c: ${courseColor(k)}; --c-soft: color-mix(in srgb, ${courseColor(k)} 14%, var(--surface));`; }
   function fmtNum(n) { return (n == null || n === "") ? "—" : Number(n).toLocaleString("en-GB"); }
+  function openActions(k) { return (k.actions || []).filter(a => a.status !== "done"); }
+  function actionTone(a) { const d = parseDate(a.due); if (!d) return "grey"; const n = daysFrom(d); return n < 0 ? "red" : n <= 7 ? "amber" : "grey"; }
+  function actionLine(k) {
+    if (!(k.actions || []).length) return "";
+    const open = openActions(k).sort((a, b) => (parseDate(a.due) || new Date(2100, 0)) - (parseDate(b.due) || new Date(2100, 0)));
+    if (!open.length) return `<div class="card-actions"><span class="apill green">No open actions</span></div>`;
+    const first = open[0], overdue = open.filter(a => actionTone(a) === "red").length;
+    const pill = overdue ? `<span class="apill red">${overdue} overdue</span>` : `<span class="apill ${actionTone(first)}">${open.length} open</span>`;
+    return `<div class="card-actions">${pill}<span class="atext">${esc(first.text)}</span>${parseDate(first.due) ? `<span class="adue ${actionTone(first)}">${fmt(parseDate(first.due))}</span>` : ""}</div>`;
+  }
+  function actionsPanel(k) {
+    const all = k.actions || []; if (!all.length) return "";
+    const open = all.filter(a => a.status !== "done").sort((a, b) => (parseDate(a.due) || new Date(2100, 0)) - (parseDate(b.due) || new Date(2100, 0)));
+    const done = all.filter(a => a.status === "done");
+    const overdue = open.filter(a => actionTone(a) === "red").length;
+    const row = a => `<tr class="${a.status === "done" ? "done" : ""}"><td><span class="achk ${a.status === "done" ? "on" : ""}"></span></td><td>${esc(a.text)}</td><td class="muted">${esc(a.owner || "—")}</td><td class="${a.status !== "done" ? actionTone(a) : ""}">${parseDate(a.due) ? fmt(parseDate(a.due)) : "—"}</td><td><span class="apill ${a.status === "done" ? "green" : a.status === "progress" ? "amber" : actionTone(a) === "red" ? "red" : "grey"}">${a.status === "done" ? "Done" : a.status === "progress" ? "In progress" : actionTone(a) === "red" ? "Overdue" : "Open"}</span></td></tr>`;
+    return `
+          <div class="panel">
+            <div class="panel-head"><h2>Action items</h2><span class="small muted">${open.length} open${overdue ? " · " + overdue + " overdue" : ""}${done.length ? " · " + done.length + " done" : ""}</span></div>
+            <table class="dep-table actions"><thead><tr><th></th><th>Action</th><th>Owner</th><th>Due</th><th>Status</th></tr></thead><tbody>${open.map(row).join("")}${done.map(row).join("")}</tbody></table>
+            ${k.audience ? `<div class="about" style="padding-top:8px"><div class="about-row"><div class="k">Target audience</div><div>${esc(k.audience)}</div></div></div>` : ""}
+          </div>`;
+  }
   function courseCard(k) {
     const hasTarget = k.target != null && k.target !== "";
     const pct = hasTarget && k.target > 0 ? Math.min(100, Math.round(100 * (k.trained || 0) / k.target)) : null;
@@ -410,6 +433,7 @@
             </div>`; }).join("")}
         </div>
         <div class="course-foot"><span class="muted">${k.subProgrammes.length} programmes · ${fmtNum(k.trained)} ${esc(k.unit || "participants")}</span></div>
+        ${actionLine(k)}
       </a>`;
     return `
       <a class="card course" href="#/course/${esc(k.id)}" style="${courseStyle(k)}">
@@ -423,6 +447,7 @@
           ${pct != null ? `<span><strong>${pct}%</strong> of target</span>` : `<span class="muted">Progress shown once the target is set</span>`}
           ${nd ? `<span class="next ${daysFrom(nd) <= 7 ? "soon" : ""}"><strong>${fmt(nd)}</strong> · ${esc(ndLabel)}</span>` : (k.nextLabel ? `<span class="next">${esc(k.nextLabel)}</span>` : (k.status ? `<span>${esc(k.status)}</span>` : ""))}
         </div>
+        ${actionLine(k)}
       </a>`;
   }
   function courseSections() {
@@ -440,6 +465,7 @@
       else { const d = parseDate(k.nextDate); if (d && daysFrom(d) >= -3) items.push({ date: d, title: k.name, sub: k.nextLabel || k.status || "Milestone", href: "#/course/" + k.id, color: courseColor(k) }); }
     });
     (META.quarterlyEvaluations || []).forEach(q => { const d = parseDate(q.date); if (d && q.status !== "completed" && daysFrom(d) >= -3 && daysFrom(d) <= 120) items.push({ date: d, title: `${q.label} quarterly evaluation`, sub: "Jahizoun / EDGE candidates", href: "#/jahizoun", type: "evaluation" }); });
+    courses.forEach(k => openActions(k).forEach(a => { const d = parseDate(a.due); if (d && daysFrom(d) <= 120) items.push({ date: d, title: `${k.name} · ${a.text}`, sub: (a.owner || "action") + (daysFrom(d) < 0 ? " · overdue" : ""), href: "#/course/" + k.id, color: courseColor(k), type: "action", tone: actionTone(a) }); }));
     items.sort((a, b) => a.date - b.date);
     return `
       <div class="panel">
@@ -511,7 +537,7 @@
       ${cohortTimeline(k, cohorts)}
       ${(k.subProgrammes || []).length ? "" : `<div class="profile-grid">
         <div>
-          ${hasDesc ? `
+          ${(k.actions || []).length ? actionsPanel(k) : hasDesc ? `
           <div class="panel">
             <div class="panel-head"><h2>About the programme</h2></div>
             <div class="about">
@@ -639,6 +665,7 @@
             <div class="field wide"><label>Curriculum modules (one per line: Title: summary)</label><textarea name="modules" rows="5">${esc(lines(k.modules, m => m.summary ? m.title + ": " + m.summary : m.title))}</textarea></div>
             <div class="field wide"><label>Cohorts (one per line: Label | start YYYY-MM-DD | end YYYY-MM-DD | participants | status | note)</label><textarea name="cohorts" rows="3">${esc(lines(k.cohorts, c => [c.label, c.start, c.end, c.participants, c.status, c.note].map(x => x == null ? "" : x).join(" | ")))}</textarea></div>
             <div class="field wide"><label>Documents (one per line: Label | https://link)</label><textarea name="docs" rows="2">${esc(lines(k.docs, d => (d.label || "") + " | " + (d.url || "")))}</textarea></div>
+            <div class="field wide"><label>Action items (one per line: Action | owner | due YYYY-MM-DD | status open/progress/done)</label><textarea name="actions" rows="4">${esc(lines(k.actions, a => [a.text, a.owner, a.due, a.status].map(x => x == null ? "" : x).join(" | ")))}</textarea></div>
             <div class="field wide"><label>Notes</label><textarea name="notes">${esc(k.notes)}</textarea></div>
           </div>
         </div>
@@ -653,6 +680,7 @@
       const ln = x => f[x].value.split("\n").map(t => t.trim()).filter(Boolean);
       k.objectives = ln("objectives");
       k.docs = ln("docs").map(t => { const p = t.split("|").map(x => x.trim()); return { label: p[0] || "Document", url: p[1] || "" }; });
+      k.actions = ln("actions").map(t => { const p = t.split("|").map(x => x.trim()); return { text: p[0] || "", owner: p[1] || "", due: p[2] || "", status: p[3] || "open" }; }).filter(a => a.text);
       k.cohortsDone = f.cohortsDone.value === "" ? null : +f.cohortsDone.value;
       k.cohortsTotal = f.cohortsTotal.value === "" ? null : +f.cohortsTotal.value;
       k.kpis = ln("kpis").map(t => { const i = t.indexOf(":"); return i > 0 ? { label: t.slice(0, i).trim(), value: t.slice(i + 1).trim() } : { label: t, value: "" }; });

@@ -21,6 +21,8 @@
    Easiest way to update: Edit mode in V3 → Edit on a course → "Copy tld.js",
    then paste over this file on GitHub.
    ===================================================================== */
+/* Optional per programme: actions: [{ text, owner, due: "YYYY-MM-DD", status: "open" | "progress" | "done" }].
+   When present, the programme page shows them in place of the description, the card gets a one-line summary, and open ones appear in "Coming up". */
 const COURSES = [
   {
     "id": "media-training",
