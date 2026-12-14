@@ -72,64 +72,67 @@ const DEPARTURE = {
   "haneen-aljneibi": {
     "school": "INSEAD",
     "deposit": {
-      "status": "todo",
+      "status": "done",
       "amount": 12000,
       "currency": "EUR",
-      "due": "2026-11-22"
+      "due": "2026-11-22",
+      "paid": "2026-12-14"
     },
     "visa": {
       "status": "progress",
-      "note": "Letter sent to MOD E&T · 6 Nov 2026"
+      "note": "Visa process launched · 14 Dec 2026"
     },
     "insurance": {
       "status": "progress",
       "note": "Letter sent to MOD E&T · 6 Nov 2026"
     },
     "housing": {
-      "status": "progress",
-      "note": "Letter sent to MOD E&T · 6 Nov 2026"
+      "status": "done",
+      "note": "Housing secured"
     }
   },
   "mohamed-al-hameli": {
     "school": "INSEAD",
     "deposit": {
-      "status": "todo",
+      "status": "done",
       "amount": 12000,
       "currency": "EUR",
-      "due": "2026-11-22"
+      "due": "2026-11-22",
+      "paid": "2026-12-14"
     },
     "visa": {
       "status": "progress",
-      "note": "Letter sent to MOD E&T · 6 Nov 2026"
+      "note": "Visa process launched · 14 Dec 2026"
     },
     "insurance": {
       "status": "progress",
       "note": "Letter sent to MOD E&T · 6 Nov 2026"
     },
     "housing": {
-      "status": "progress",
-      "note": "Letter sent to MOD E&T · 6 Nov 2026"
+      "status": "done",
+      "note": "Housing secured"
     }
   },
   "theyab-almeqbaali": {
     "school": "INSEAD",
     "deposit": {
-      "status": "todo",
+      "status": "done",
       "amount": 12000,
       "currency": "EUR",
-      "due": "2026-11-22"
+      "due": "2026-11-22",
+      "paid": "2026-12-14"
     },
     "visa": {
       "status": "progress",
-      "note": "Letter sent to MOD E&T · 6 Nov 2026"
+      "note": "Visa process launched · 14 Dec 2026"
     },
     "insurance": {
       "status": "progress",
       "note": "Letter sent to MOD E&T · 6 Nov 2026"
     },
     "housing": {
-      "status": "progress",
-      "note": "Letter sent to MOD E&T · 6 Nov 2026"
+      "status": "done",
+      "note": "Housing secured"
     },
     "internship": "UAE Embassy, Washington DC"
   },
@@ -143,13 +146,15 @@ const DEPARTURE = {
       "paid": "2026-11-19"
     },
     "visa": {
-      "status": "todo"
+      "status": "progress",
+      "note": "Visa process launched · 14 Dec 2026"
     },
     "insurance": {
       "status": "todo"
     },
     "housing": {
-      "status": "todo"
+      "status": "done",
+      "note": "Housing secured"
     }
   },
   "fatima-balnoub": {
@@ -161,15 +166,15 @@ const DEPARTURE = {
     },
     "visa": {
       "status": "progress",
-      "note": "Letter sent to MOD E&T · 6 Nov 2026"
+      "note": "Visa process launched · 14 Dec 2026"
     },
     "insurance": {
       "status": "progress",
       "note": "Letter sent to MOD E&T · 6 Nov 2026"
     },
     "housing": {
-      "status": "progress",
-      "note": "Letter sent to MOD E&T · 6 Nov 2026"
+      "status": "done",
+      "note": "Housing secured"
     }
   },
   "saeed-al-sereidi": {
@@ -232,15 +237,15 @@ const DEPARTURE = {
     },
     "visa": {
       "status": "progress",
-      "note": "Letter sent to MOD E&T · 6 Nov 2026"
+      "note": "Visa process launched · 14 Dec 2026"
     },
     "insurance": {
       "status": "progress",
       "note": "Letter sent to MOD E&T · 6 Nov 2026"
     },
     "housing": {
-      "status": "progress",
-      "note": "Letter sent to MOD E&T · 6 Nov 2026"
+      "status": "done",
+      "note": "Housing secured"
     }
   },
   "saoud-alkaabi": {
@@ -253,56 +258,58 @@ const DEPARTURE = {
     },
     "visa": {
       "status": "progress",
-      "note": "Letter sent to MOD E&T · 6 Nov 2026"
+      "note": "Visa process launched · 14 Dec 2026"
     },
     "insurance": {
       "status": "progress",
       "note": "Letter sent to MOD E&T · 6 Nov 2026"
     },
     "housing": {
-      "status": "progress",
-      "note": "Letter sent to MOD E&T · 6 Nov 2026"
+      "status": "done",
+      "note": "Housing secured"
     }
   },
   "mohamed-al-naqabi": {
     "school": "HEC",
     "deposit": {
-      "status": "todo",
+      "status": "done",
       "amount": 9000,
       "currency": "EUR",
-      "due": "2026-11-23"
+      "due": "2026-11-23",
+      "paid": "2026-12-14"
     },
     "visa": {
       "status": "progress",
-      "note": "Letter sent to MOD E&T · 6 Nov 2026"
+      "note": "Visa process launched · 14 Dec 2026"
     },
     "insurance": {
       "status": "progress",
       "note": "Letter sent to MOD E&T · 6 Nov 2026"
     },
     "housing": {
-      "status": "progress",
-      "note": "Letter sent to MOD E&T · 6 Nov 2026"
+      "status": "done",
+      "note": "Housing secured"
     }
   },
   "khaled-alteneiji": {
     "school": "HEC",
     "deposit": {
-      "status": "todo",
+      "status": "done",
       "amount": 9000,
-      "currency": "EUR"
+      "currency": "EUR",
+      "paid": "2026-12-14"
     },
     "visa": {
       "status": "progress",
-      "note": "Letter sent to MOD E&T · 19 Nov 2026"
+      "note": "Visa process launched · 14 Dec 2026"
     },
     "insurance": {
       "status": "progress",
       "note": "Letter sent to MOD E&T · 19 Nov 2026"
     },
     "housing": {
-      "status": "progress",
-      "note": "Letter sent to MOD E&T · 19 Nov 2026"
+      "status": "done",
+      "note": "Housing secured"
     }
   }
 };
