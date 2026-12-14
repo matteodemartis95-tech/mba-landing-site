@@ -252,7 +252,6 @@
       </div>
       <div class="tiles">
         ${tile("all", "Candidates", total, `${candidates.filter(c => c.programme === "Jahizoun").length} Jahizoun · ${candidates.filter(c => c.programme === "EDGE").length} EDGE`, "accent")}
-        ${tile("submitted", "Applications submitted", submitted, "across all schools", "accent")}
         ${tile("admitted", "Admitted", admitted, "offers received", "good")}
         ${depTile()}
         ${qeTile}
