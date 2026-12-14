@@ -146,11 +146,11 @@ const DEPARTURE = {
       "paid": "2026-11-19"
     },
     "visa": {
-      "status": "progress",
-      "note": "Visa process launched · 14 Dec 2026"
+      "status": "todo"
     },
     "insurance": {
-      "status": "todo"
+      "status": "progress",
+      "note": "In progress · 14 Dec 2026"
     },
     "housing": {
       "status": "done",
