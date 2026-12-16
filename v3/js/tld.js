@@ -346,7 +346,7 @@ const COURSES = [
     "name": "LDP",
     "fullName": "Leadership Development Programme · Leadership Bootcamp with HNI",
     "color": "#4a3aa7",
-    "trained": 630,
+    "trained": 646,
     "target": 1000,
     "unit": "people trained",
     "status": "",
@@ -465,8 +465,8 @@ const COURSES = [
         "label": "Cohort 32",
         "start": "2026-12-14",
         "end": "2026-12-18",
-        "participants": null,
-        "status": "planned",
+        "participants": 16,
+        "status": "completed",
         "note": "National Defence College (NDC)"
       },
       {
@@ -486,7 +486,7 @@ const COURSES = [
         "note": "National Defence College (NDC)"
       }
     ],
-    "cohortsDone": 31,
+    "cohortsDone": 32,
     "cohortsTotal": 33,
     "kpis": [
       {
